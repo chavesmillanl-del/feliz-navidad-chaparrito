@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad, para ti</title>
+<meta name="claude:search" content="Regalo de Navidad romántico e interactivo para una pareja a distancia, con nieve, un regalo que se abre y la canción Noche de paz: contador de días para enero, deslizador que acerca a dos personas hasta abrazarse, calendario de enero, cartas de abre cuando, razones por las que me gustas, una constelación en forma de corazón que se arma al tocar las estrellas y música suave. Cielo nocturno rosa y dorado.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0a0820;--bg2:#2a1040;--tx:#fbeff5;--mu:#c3a9c8;--ac:#ff9ec4;--go:#ffd9a0;--gl:rgba(255,255,255,.07);--bd:rgba(255,200,230,.22);--ink:#2a1040;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#fff4f1;--bg2:#fbd9e8;--tx:#3b1a38;--mu:#8a6486;--ac:#d6457f;--go:#b9722a;--gl:rgba(255,255,255,.6);--bd:rgba(180,80,130,.25);--ink:#fff;color-scheme:light}}
+:root[data-theme="dark"]{--bg1:#0a0820;--bg2:#2a1040;--tx:#fbeff5;--mu:#c3a9c8;--ac:#ff9ec4;--go:#ffd9a0;--gl:rgba(255,255,255,.07);--bd:rgba(255,200,230,.22);--ink:#2a1040}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--tx);font:17px/1.65 'Playfair Display',Georgia,serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,#intro{position:relative;z-index:1}
+section{max-width:640px;margin:0 auto;padding:64px 18px 24px;text-align:center}
+h1,h2{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:600;color:var(--ac);margin:0 0 10px;line-height:1.1}
+h1{font-size:clamp(46px,13vw,76px)}h2{font-size:clamp(34px,9vw,46px)}
+.sm{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--mu)}
+.mu{color:var(--mu);font-style:italic}
+.glass{background:var(--gl);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(8px)}
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(180deg,var(--bg1),var(--bg2));transition:opacity 1.2s,visibility 1.2s}
+#intro.off{opacity:0;visibility:hidden}
+.btn{background:linear-gradient(135deg,var(--ac),var(--go));color:var(--ink);border:0;border-radius:26px;padding:12px 28px;font:600 16px 'Playfair Display',Georgia,serif;cursor:pointer;box-shadow:0 6px 24px rgba(255,150,200,.35)}
+.btn.g{background:none;color:var(--mu);border:1px solid var(--bd);box-shadow:none;padding:8px 16px;font-size:14px}
+.fl{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--gl);backdrop-filter:blur(8px);color:var(--tx);font-size:18px;cursor:pointer}
+#ed{right:12px}#mu{right:60px}
+.stats{display:flex;gap:12px;justify-content:center;margin-top:8px}
+.stats div{padding:12px 18px;min-width:120px}
+.stats b{display:block;font-size:38px;color:var(--go);font-family:'Dancing Script',cursive;line-height:1}
+.stats small{color:var(--mu);font-size:13px}
+svg{width:100%;height:auto;overflow:visible}
+.env{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.env button{padding:20px 10px;color:var(--tx);font:inherit;font-size:15px;cursor:pointer;transition:transform .2s}
+.env button:hover{transform:translateY(-4px)}
+.env span{display:block;font-size:30px}
+.rz{padding:30px 22px;min-height:150px;display:flex;align-items:center;justify-content:center;font-size:20px;margin:14px 0}
+.rz p{margin:0;transition:opacity .3s}
+#sky{max-width:340px;margin:0 auto;touch-action:manipulation}
+.star{cursor:pointer}
+.star.nx circle{animation:pl 1.2s infinite}
+@keyframes pl{50%{r:10;opacity:.5}}
+#sm{min-height:70px;padding:12px 18px;margin-top:10px;font-style:italic}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(10,6,25,.7);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.ov.on{display:flex}
+.card{width:100%;max-width:440px;max-height:90vh;overflow:auto;background:linear-gradient(160deg,var(--bg2),var(--bg1));border:1px solid var(--bd);border-radius:22px;padding:28px 24px;text-align:left;animation:po .35s;box-shadow:0 20px 70px rgba(0,0,0,.45)}
+@keyframes po{from{transform:scale(.9);opacity:0}}
+.card h3{font:600 30px 'Dancing Script',cursive;color:var(--ac);margin:0 0 10px;text-align:center}
+.card p{margin:0 0 16px;white-space:pre-wrap}
+.pn label{display:block;text-align:left;font-size:13px;color:var(--mu);margin-top:10px}
+.pn input{width:100%;background:var(--gl);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;color:var(--tx);font:inherit;font-size:15px}
+.lk{opacity:.8}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ac);color:var(--ink);padding:10px 18px;border-radius:22px;font-size:14px;opacity:0;transition:.3s;z-index:70;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.gf{font-size:84px;line-height:1;animation:bn 1.6s infinite}@keyframes bn{50%{transform:translateY(-12px) rotate(-6deg)}}
+.gl2{padding:22px 16px;margin:14px 0}.sc{position:relative;height:84px;font-size:54px;line-height:1}.sc span{position:absolute;bottom:0;transition:opacity .4s}#pL{left:0}#pR{right:0}#pH{left:50%;transform:translateX(-50%);font-size:72px;opacity:0}
+input[type=range]{width:100%;accent-color:var(--ac);margin:16px 0 6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:340px;margin:14px auto}.cal b{font-size:12px;color:var(--mu);font-weight:400}.cal button{aspect-ratio:1;border-radius:10px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.cal button.hi{background:linear-gradient(135deg,var(--ac),var(--go));color:var(--ink);animation:pu 1.4s infinite}@keyframes pu{50%{transform:scale(1.14)}}
+.fv{display:grid;gap:10px;margin-top:14px}.fv button{padding:14px 16px;color:var(--tx);font:inherit;font-size:16px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center}.fv button.done{opacity:.6;text-decoration:line-through}.fv button.done::after{content:"💗";margin-left:auto}
+.bt{transform-box:fill-box;transform-origin:center;animation:bt 1.2s infinite}@keyframes bt{50%{transform:scale(1.1)}}.tw{animation:tw 1.6s infinite}@keyframes tw{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="intro">
+ <div class="gf">🎁</div>
+ <p class="sm">feliz navidad</p>
+ <h1 id="i1">Para ti</h1>
+ <p class="mu" style="max-width:310px">Este es mi regalo de Navidad para ti. Ábrelo despacio, que hay cosas que se disfrutan mejor así.</p>
+ <button class="btn" id="go">Abrir mi regalo 🎄</button>
+</div>
+<button class="fl" id="mu" aria-label="Música">🎵</button>
+<button class="fl" id="ed" aria-label="Personalizar">✏️</button>
+<main>
+ <section>
+  <p class="sm">🎄 feliz navidad 🎄</p><h1 id="h1"></h1>
+  <p class="mu">Este es mi regalo de Navidad para ti. Nos conocemos por mensajes y videollamadas, y en enero por fin vamos a vernos. Mientras tanto, recorre esto con calma.</p>
+ </section>
+ <section>
+  <h2>De la pantalla a ti</h2>
+  <p class="mu">Hasta ahora nos hemos conocido por mensajes y videollamadas. Desliza y acorta la distancia.</p>
+  <div class="glass gl2">
+   <svg id="mg" viewBox="0 0 300 110" style="max-width:340px;margin:0 auto;display:block" aria-hidden="true">
+    <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--go)"/></linearGradient><filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <line id="ln" x1="62" y1="55" x2="238" y2="55" stroke-dasharray="2 7" stroke-linecap="round" style="stroke:var(--mu);stroke-width:1.6;transition:opacity .3s"/>
+    <g id="hl" style="transition:opacity .3s"><path d="M0,-6 C0,-22 -26,-22 -26,-4 C-26,12 -6,22 0,30 C6,22 26,12 26,-4 C26,-22 0,-22 0,-6 Z" style="fill:var(--ac)"/></g>
+    <g id="hrr" style="transition:opacity .3s"><path d="M0,-6 C0,-22 -26,-22 -26,-4 C-26,12 -6,22 0,30 C6,22 26,12 26,-4 C26,-22 0,-22 0,-6 Z" style="fill:var(--go)"/></g>
+    <g id="mh" transform="translate(150 55) scale(1.45)" style="opacity:0;transition:opacity .6s"><path d="M0,-6 C0,-22 -26,-22 -26,-4 C-26,12 -6,22 0,30 C6,22 26,12 26,-4 C26,-22 0,-22 0,-6 Z" filter="url(#gw)" style="fill:var(--ac);opacity:.75"/><g class="bt"><path d="M0,-6 C0,-22 -26,-22 -26,-4 C-26,12 -6,22 0,30 C6,22 26,12 26,-4 C26,-22 0,-22 0,-6 Z" fill="url(#gr)"/></g></g>
+    <g id="spk" transform="translate(150 55)" style="opacity:0;transition:opacity .8s"><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(-78 -18) scale(1.3)" style="fill:var(--go);animation-delay:0s"/><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(76 -24) scale(1.1)" style="fill:var(--go);animation-delay:0.3s"/><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(-52 34) scale(0.9)" style="fill:var(--go);animation-delay:0.6s"/><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(56 36) scale(1.2)" style="fill:var(--go);animation-delay:0.9s"/><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(-22 -48) scale(1)" style="fill:var(--go);animation-delay:1.2s"/><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(26 -50) scale(0.8)" style="fill:var(--go);animation-delay:0.4s"/><path class="tw" d="M0-6L1.5-1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5-1.5Z" transform="translate(0 56) scale(0.9)" style="fill:var(--go);animation-delay:0.7s"/></g>
+   </svg>
+   <input type="range" id="sl" min="0" max="100" value="0" aria-label="Acortar la distancia">
+   <div class="mu" id="sm2">Aún nos separan unos kilómetros…</div>
+  </div>
+  <div class="stats"><div class="glass"><b id="dr">0</b><small id="dl"></small></div><div class="glass" id="jb" style="display:none"><b id="dj">0</b><small>días juntos</small></div></div>
+  <p class="mu" id="dn"></p>
+ </section>
+ <section>
+  <h2>Enero</h2>
+  <p class="mu">Todavía no sé qué día será, pero sé que será en enero. Cada día es una posibilidad.</p>
+  <div class="cal" id="cal"></div>
+  <div class="glass" id="cm" style="padding:12px 18px;font-style:italic;max-width:340px;margin:0 auto"></div>
+ </section>
+ <section>
+  <h2>Abre cuando…</h2>
+  <p class="mu">Cartas para cada momento. Ábrelas cuando las necesites.</p>
+  <div class="env" id="en"></div>
+ </section>
+ <section>
+  <h2>Razones por las que me gustas</h2>
+  <div class="glass rz"><p id="rz"></p></div>
+  <button class="btn" id="mr">Otra razón 💗</button>
+  <p class="mu" id="rc"></p>
+ </section>
+ <section>
+  <h2>Nuestro cielo</h2>
+  <p class="mu">Tú y yo miramos el mismo cielo. Toca las estrellas que brillan, en orden.</p>
+  <svg id="sky" viewBox="0 0 300 230"></svg>
+  <div class="glass" id="sm">Empieza por la estrella de abajo ✨</div>
+ </section>
+ <section>
+  <h2>Nuestras primeras veces</h2>
+  <p class="mu">Lo que todavía no hemos hecho juntos. Márcalo cuando se cumpla.</p>
+  <div class="fv" id="fv"></div>
+ </section>
+ <section style="padding-bottom:90px">
+  <h2>Y lo último</h2>
+  <p class="mu">Hay algo que prefiero decirte frente a ti, con abrazo incluido.</p>
+  <button class="btn lk" id="lk">🔒 Se abre cuando nos veamos</button>
+ </section>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card" id="cr"></div></div>
+<div class="ov" id="pv" role="dialog" aria-modal="true"><div class="card pn" id="pc">
+ <h3>Personalizar</h3>
+ <label>Su nombre o apodo<input id="f_el"></label><label>Tu nombre o cómo firmas<input id="f_yo"></label>
+ <label>Tu ciudad<input id="f_c1"></label><label>Su ciudad<input id="f_c2"></label>
+ <label>Día en que se ven (si aún no lo saben, déjalo vacío)<input id="f_reu" type="date"></label><label>Fecha en que empezaron (opcional)<input id="f_ini" type="date"></label>
+ <p style="text-align:center;margin-top:16px"><button class="btn" id="sv">Guardar</button></p>
+</div></div>
+<div class="toast" id="ts"></div>
+<script>
+const $=i=>document.getElementById(i),TAU=6.2832;
+const Y=new Date().getFullYear();
+let S={el:'mi cielo',yo:'Tu persona favorita',c1:'Mi ciudad',c2:'Tu ciudad',reu:'',ini:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('pt_s')||'{}'))}catch(e){}
+const T=x=>x.replace(/\{el\}/g,S.el).replace(/\{yo\}/g,S.yo);
+const L=[
+['Cuando me extrañes','💌','Si estás leyendo esto es porque hoy te hago falta, y qué bueno, porque a mí me pasa igual.\n\nCierra los ojos, respira hondo y piensa en nuestro primer abrazo: ya viene en camino. Mientras tanto, acuérdate de que estoy pensando en ti, {el}, aunque no lo veas.\n\nCon cariño,\n{yo}'],
+['Cuando no puedas dormir','🌙','Es tarde y la cabeza no se apaga, lo sé.\n\nImagina que estoy ahí, a tu lado, contándote algo sin sentido hasta que te dé sueño. Respira lento y suelta el día. Mañana será mejor, y yo estaré a un mensaje de distancia.\n\nBuenas noches, {el}.\n{yo}'],
+['Cuando tengas un mal día','☁️','Hoy pesa, y no tienes que fingir que no.\n\nPero recuerda esto: has superado todos tus días difíciles hasta ahora, y este también lo vas a superar. Llámame cuando quieras. Y si no tienes ganas de hablar, me quedo contigo en silencio.\n\n{yo}'],
+['Cuando necesites una sonrisa','😄','¿Qué hace una abeja en el gimnasio?\n\n¡Zum-ba!\n\nYa sé, malísimo. Pero si te saqué aunque sea media sonrisa, misión cumplida.\n\n{yo}'],
+['Cuando dudes de ti','⭐','Mira lo que yo veo cuando te miro: alguien constante, con un corazón enorme y una forma única de hacer que todo se sienta más ligero.\n\nConfía en ti como confío yo, {el}.\n\n{yo}'],
+['Cuando falte poco para vernos','🚀','¡Ya casi! Cuenta los días conmigo.\n\nYa tengo claro lo primero que haremos: nuestro primer abrazo, largo, de esos que no se miden en segundos. Prepárate.\n\nNos vemos pronto,\n{yo}'],
+['Es Navidad','🎄','Feliz Navidad, {el}.\n\nEste año el mejor regalo habría sido tenerte aquí, pero la distancia no impide que esté contigo en cada luz, en cada cena y en cada brindis de esta noche.\n\nEsta página es mi regalo: un pedacito de mí hecho para ti. El próximo será nuestro primer abrazo, el de verdad.\n\nCon cariño,\n{yo}'],
+['Cuando llegue el Año Nuevo','🎆','Que el año que viene nos encuentre más cerca, riéndonos más y con muchos planes por cumplir.\n\nGracias por todo lo que me das, incluso a la distancia. Brindo por ti, {el}.\n\n{yo}'],
+['Cuando te den nervios','🦋','Te cuento un secreto: yo también tengo mariposas en el estómago.\n\nPero piénsalo: ya nos conocemos por dentro, lo que nos reímos, lo que nos contamos, lo que nos importa. Lo único que falta es sumar la parte en persona. Seremos nosotros mismos, igual que siempre.\n\n{yo}'],
+['Cuando por fin nos veamos','💞','Si estás leyendo esto, ya estás aquí. Después de tantas pantallas, por fin tú y yo en el mismo lugar.\n\nMírame, abrázame fuerte y no digas nada por un rato. Lo mejor de este momento es que es real.\n\n{yo}']
+];
+const Z=['Porque me haces reír incluso cuando el día está pesado.','Porque contigo una videollamada se siente como estar en el mismo cuarto.','Porque escuchas de verdad, sin prisa.','Porque tu forma de ser hace que todo sea más fácil.','Porque me motivas a ser mejor sin pedírmelo.','Porque me haces sentir que alguien está de mi lado.','Porque tienes una paciencia que admiro.','Porque la distancia no ha podido con nosotros.','Porque me dan ganas de cruzar kilómetros para abrazarte.','Porque pensar en ti es mi parte favorita del día.','Porque cada “buenas noches” tuyo se siente como un abrazo.'];
+const M=['La primera estrella: las videollamadas que se alargan sin que nos demos cuenta.','Los mensajes que releo cuando te extraño.','Tu risa, que se escucha incluso a kilómetros.','Las ganas de verte, que crecen un poco cada día.','Cada “buenas noches” que se siente como un abrazo.','Y el día en que por fin no haya pantalla de por medio.'];
+const toast=t=>{const e=$('ts');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+function bind(){$('h1').textContent=S.el;$('i1').textContent='Feliz Navidad, '+S.el;cal();
+ const n=new Date();let r,lab,note;
+ if(S.reu){r=Math.ceil((new Date(S.reu+'T00:00:00')-n)/864e5);lab=r>0?'días para vernos':'¡hoy nos vemos!';note=r>0?'¡Ya tenemos fecha!':''}
+ else{r=Math.ceil((new Date(n.getFullYear()+(n.getMonth()===11?1:0),0,1)-n)/864e5);lab=r>0?'días para que empiece enero':'¡ya es enero!';note='El día exacto todavía es un misterio, pero ya viene.'}
+ $('dr').textContent=Math.max(r,0);$('dl').textContent=lab;$('dn').textContent=note;
+ if(S.ini){$('jb').style.display='';$('dj').textContent=Math.max(0,Math.floor((n-new Date(S.ini+'T00:00:00'))/864e5))}else $('jb').style.display='none';
+ $('lk').textContent=(S.reu&&r<=0)?'💝 Abrir lo último':'🔒 Se abre cuando nos veamos';
+ $('en').innerHTML='';L.forEach(l=>{const b=document.createElement('button');b.className='glass';b.innerHTML=`<span>${l[1]}</span>${l[0]}`;b.onclick=()=>letter(l);$('en').appendChild(b)})}
+let ty=0;
+function letter(l){const c=$('cr');c.innerHTML=`<h3>${l[0]}</h3><p id="tx"></p><p style="text-align:center"><button class="btn g" id="cl">Cerrar</button></p>`;$('ov').classList.add('on');$('cl').onclick=()=>$('ov').classList.remove('on');
+ const s=T(l[2]);let i=0;clearInterval(ty);ty=setInterval(()=>{$('tx').textContent=s.slice(0,++i);if(i>=s.length)clearInterval(ty)},22)}
+$('ov').onclick=e=>{if(e.target.id==='ov'){clearInterval(ty);$('ov').classList.remove('on')}};
+$('lk').onclick=()=>{const ok=S.reu&&new Date(S.reu+'T00:00:00')<=new Date();if(!ok)return toast(S.reu?'Aún faltan unos días. Vale la espera 💗':'Se abre el día que nos veamos en enero 💗');
+ const c=$('cr');c.innerHTML=`<h3>Ya estás aquí</h3><p>Lo que quiero decirte va en persona, mirándote a los ojos y con un abrazo enorme.\n\nAsí que ven aquí, {el}.\n\n{yo}</p><p style="text-align:center"><button class="btn g" id="cl">Cerrar</button></p>`.replace(/\{el\}/g,S.el).replace(/\{yo\}/g,S.yo);$('ov').classList.add('on');$('cl').onclick=()=>$('ov').classList.remove('on');hearts(40)};
+let zi=0;const showZ=()=>{$('rz').style.opacity=0;setTimeout(()=>{$('rz').textContent=Z[zi%Z.length];$('rc').textContent=(zi%Z.length+1)+' de '+Z.length;$('rz').style.opacity=1;zi++},250)};
+$('mr').onclick=()=>{showZ();hearts(6)};showZ();
+// constelación
+const P=[[150,205],[65,125],[95,60],[150,92],[205,60],[235,125]];let found=0;const sk=$('sky');
+function sky(){sk.innerHTML='';for(let i=1;i<found;i++)sk.innerHTML+=`<line x1="${P[i-1][0]}" y1="${P[i-1][1]}" x2="${P[i][0]}" y2="${P[i][1]}" stroke="var(--go)" stroke-width="1.6"/>`;
+ if(found===6)sk.innerHTML+=`<line x1="${P[5][0]}" y1="${P[5][1]}" x2="${P[0][0]}" y2="${P[0][1]}" stroke="var(--go)" stroke-width="1.6"/>`;
+ P.forEach((p,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','star'+(i===found?' nx':''));
+  g.innerHTML=`<circle cx="${p[0]}" cy="${p[1]}" r="${i<found?7:6}" fill="${i<found?'var(--go)':'var(--tx)'}" opacity="${i<=found?1:.45}"/><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="transparent"/>`;
+  g.onclick=()=>{if(i!==found)return toast('Prueba con la estrella que parpadea ✨');found++;$('sm').textContent=found===6?'Aunque estemos lejos, miramos el mismo cielo. Y este corazón es para ti, '+S.el+'. 💗':M[found-1];sky();if(found===6)hearts(30)};sk.appendChild(g)})}
+sky();
+const pad=n=>String(n).padStart(2,'0');
+const sl=$('sl'),hl=$('hl'),hrr=$('hrr'),mh=$('mh'),ln=$('ln'),spk=$('spk');let hugged=false;
+sl.oninput=()=>{const v=+sl.value,h=v>=97,d=110*v/100,lx=40+d,rx=260-d;
+ hl.setAttribute('transform','translate('+lx+' 55) scale(.7)');hrr.setAttribute('transform','translate('+rx+' 55) scale(.7)');
+ hl.style.opacity=hrr.style.opacity=h?0:1;mh.style.opacity=spk.style.opacity=h?1:0;
+ ln.setAttribute('x1',lx+24);ln.setAttribute('x2',rx-24);ln.style.opacity=(h||rx-lx<56)?0:1;
+ $('sm2').textContent=h?'Y así empieza enero: nuestro primer abrazo 💗':v<30?'Aún nos separan unos kilómetros…':v<70?'Cada día estamos un poco más cerca…':'Casi, casi…';
+ if(h&&!hugged){hugged=true;hearts(24)}if(!h)hugged=false};sl.oninput();
+function cal(){const n=new Date(),yr=n.getFullYear()+(n.getMonth()===11?1:0),off=(new Date(yr,0,1).getDay()+6)%7,c=$('cal');c.innerHTML='';
+ 'LMXJVSD'.split('').forEach(d=>{const b=document.createElement('b');b.textContent=d;c.appendChild(b)});
+ for(let i=0;i<off;i++)c.appendChild(document.createElement('span'));
+ for(let d=1;d<=31;d++){const b=document.createElement('button'),iso=yr+'-01-'+pad(d);b.textContent=d;if(S.reu===iso)b.className='hi';b.onclick=()=>toast(S.reu===iso?'¡Este es el día! 💗':'¿Y si fuera el '+d+' de enero? 💗');c.appendChild(b)}
+ $('cm').textContent=S.reu?'¡Ya tenemos día! Está marcado en dorado.':'Cuando sepamos el día exacto, aparecerá marcado aquí.'}
+const FV=[['💞','Nuestro primer abrazo'],['📸','La primera foto juntos'],['🍽️','La primera comida juntos'],['🚶','El primer paseo'],['😂','La primera carcajada en persona'],['🎶','La primera canción que bailemos (aunque sea mal)'],['✨','Todo lo que aún no sabemos que haremos']];
+let fd=new Set();try{fd=new Set(JSON.parse(localStorage.getItem('pt_f')||'[]'))}catch(e){}
+FV.forEach((f,i)=>{const b=document.createElement('button');b.className='glass'+(fd.has(i)?' done':'');b.innerHTML=`<span style="font-size:26px">${f[0]}</span>${f[1]}`;
+ b.onclick=()=>{b.classList.toggle('done');b.classList.contains('done')?(fd.add(i),hearts(8)):fd.delete(i);try{localStorage.setItem('pt_f',JSON.stringify([...fd]))}catch(e){}};$('fv').appendChild(b)});
+// panel
+$('ed').onclick=()=>{for(const k in S)$('f_'+k).value=S[k];$('pv').classList.add('on')};
+$('pv').onclick=e=>{if(e.target.id==='pv')$('pv').classList.remove('on')};
+$('sv').onclick=()=>{for(const k in S){const v=$('f_'+k).value;S[k]=(k==='reu'||k==='ini')?v:(v||S[k])}try{localStorage.setItem('pt_s',JSON.stringify(S))}catch(e){}bind();$('pv').classList.remove('on');toast('Guardado ✨')};
+// fondo
+const cv=$('bg'),cx=cv.getContext('2d');let W,H;const ST=[],HT=[],SH=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
+for(let i=0;i<110;i++)ST.push({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.3,p:Math.random()*6});
+const SN=[];for(let i=0;i<70;i++)SN.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.8,v:Math.random()*.0016+.0006,p:Math.random()*6});
+function hearts(n){for(let i=0;i<n;i++)HT.push({x:Math.random()*W,y:H+20,v:Math.random()*1.5+.8,s:Math.random()*16+10,p:Math.random()*6,a:1})}
+const light=()=>matchMedia('(prefers-color-scheme:light)').matches&&document.documentElement.dataset.theme!=='dark';
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function lp(t){cx.clearRect(0,0,W,H);const lt=light();cx.fillStyle=lt?'#d6457f':'#fff';
+ for(const s of ST){cx.globalAlpha=(.35+.65*Math.abs(Math.sin(t/1200+s.p)))*(lt?.6:1);cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,TAU);cx.fill()}
+ if(!rm&&Math.random()<.004)SH.push({x:Math.random()*W,y:Math.random()*H*.4,l:1});
+ if(!rm){cx.globalAlpha=.85;cx.fillStyle=lt?'#fff':'#fff';for(const f of SN){f.y+=f.v;if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.beginPath();cx.arc((f.x+Math.sin(t/1500+f.p)*.012)*W,f.y*H,f.r,0,TAU);cx.fill()}}
+ for(const s of SH){cx.globalAlpha=s.l;cx.strokeStyle=lt?'#d6457f':'#fff';cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-60,s.y-24);cx.stroke();s.x+=6;s.y+=2.4;s.l-=.02}
+ for(let i=SH.length-1;i>=0;i--)if(SH[i].l<=0)SH.splice(i,1);
+ cx.font='20px serif';for(const h of HT){h.y-=h.v;h.x+=Math.sin(t/500+h.p)*.6;h.a=Math.min(1,h.y/(H*.4));cx.globalAlpha=Math.max(0,h.a);cx.font=h.s+'px serif';cx.fillText('💗',h.x,h.y)}
+ for(let i=HT.length-1;i>=0;i--)if(HT[i].y<-30)HT.splice(i,1);
+ const pa=$('pa'),hr=$('hr');if(pa){const L=pa.getTotalLength(),p=.5-.5*Math.cos((t/7000)%1*TAU),pt=pa.getPointAtLength(p*L);hr.setAttribute('x',pt.x);hr.setAttribute('y',pt.y-4)}
+ requestAnimationFrame(lp)})(0);
+// música
+let AC,mg,mt=0,on=false;
+const NP=[[67,1.5],[69,.5],[67,1],[64,3],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[69,2],[69,1],[72,1.5],[71,.5],[69,1],[67,1.5],[69,.5],[67,1],[64,3],[74,2],[74,1],[77,1.5],[74,.5],[71,1],[72,3],[76,3],[72,1.5],[67,.5],[64,1],[67,1.5],[65,.5],[62,1],[60,3]];
+function nt(m,t,d,g){for(const[k,a]of[[1,1],[2,.25]]){const o=AC.createOscillator(),v=AC.createGain();o.type='sine';o.frequency.value=440*Math.pow(2,(m-69)/12)*k;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*a,t+.04);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(mg);o.start(t);o.stop(t+d+.1)}}
+function mus(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();if(on)return;on=true;play();$('mu').textContent='🎵'}
+function play(){if(!on)return;mg=AC.createGain();mg.gain.value=.5;const d=AC.createDelay();d.delayTime.value=.38;const f=AC.createGain();f.gain.value=.35;d.connect(f);f.connect(d);mg.connect(AC.destination);mg.connect(d);d.connect(AC.destination);
+ let t=AC.currentTime+.1;const b=.3;NP.forEach(([m,l])=>{nt(m,t,l*b*1.3,.2);if(l>=3)nt(m-12,t,l*b,.08);t+=l*b});mt=setTimeout(play,(t-AC.currentTime+3)*1000)}
+function mut(){on=false;clearTimeout(mt);if(mg)mg.disconnect();$('mu').textContent='🔇'}
+$('mu').onclick=()=>on?mut():mus();
+$('go').onclick=()=>{$('intro').classList.add('off');mus();hearts(14)};
+bind();
+</script></body></html>
